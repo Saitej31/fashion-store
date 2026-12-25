@@ -17,7 +17,7 @@ export default function Cart() {
   }
 
   async function api(path, options = {}) {
-    const res = await fetch("http://localhost:5000/api" + path, {
+    const res = await fetch((import.meta.env.VITE_API_URL || "http://localhost:5000") + "/api" + path, {
       ...options,
       headers: {
         "Content-Type": "application/json",
@@ -75,4 +75,5 @@ export default function Cart() {
     </div>
   );
 }
+
 

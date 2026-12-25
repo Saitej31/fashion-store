@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 
 async function addToCart(variantId) {
   try {
-    const res = await fetch("http://localhost:5000/api/cart", {
+    const res = await fetch((import.meta.env.VITE_API_URL || "http://localhost:5000") + "/api/cart", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -25,7 +25,7 @@ export default function App() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/products")
+    fetch((import.meta.env.VITE_API_URL || "http://localhost:5000") + "/api/products")
       .then((res) => {
         if (!res.ok) throw new Error();
         return res.json();
@@ -54,6 +54,7 @@ export default function App() {
     </main>
   );
 }
+
 
 
 
